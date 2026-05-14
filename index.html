@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>fight or flight · 个人使用说明书</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES (THEME)
+   Preset: Split Pastel — playful, warm, creative
+   =========================================== */
+:root {
+  --bg-peach: #f5e6dc;
+  --bg-lavender: #e4dff0;
+  --card-bg: #faf9f7;
+  --text-dark: #1a1a1a;
+  --text-muted: #7a7a7a;
+  --text-light: #ffffff;
+  --badge-mint: #c8f0d8;
+  --badge-yellow: #f0f0c8;
+  --badge-pink: #f0d4e0;
+  --badge-lavender: #ddd4f0;
+  --badge-sky: #d4e8f0;
+  --accent-gradient: linear-gradient(135deg, #f0b4d4, #9b8dc4);
+  --pill-pink: #f0b4d4;
+  --pill-mint: #a8d4c4;
+  --pill-sage: #5a7c6a;
+  --pill-lavender: #9b8dc4;
+  --pill-violet: #7c6aad;
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+
+  --title-size: clamp(1.5rem, 5vw, 4rem);
+  --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+  --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+  --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+  --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+  --slide-padding: clamp(1rem, 4vw, 4rem);
+  --content-gap: clamp(0.5rem, 2vw, 2rem);
+  --element-gap: clamp(0.25rem, 1vw, 1rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-normal: 0.6s;
+}
+
+/* ===========================================
+   VIEWPORT BASE STYLES (MANDATORY)
+   =========================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+.slide {
+  width: 100vw; height: 100vh; height: 100dvh; overflow: hidden;
+  scroll-snap-align: start; display: flex; flex-direction: column; position: relative;
+}
+
+.slide-content {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  max-height: 100%; overflow: hidden;
+  padding: var(--slide-padding);
+}
+
+.card, .container, .content-box {
+  max-width: min(90vw, 1000px);
+  max-height: min(80vh, 700px);
+}
+
+.feature-list, .bullet-list { gap: clamp(0.4rem, 1vh, 1rem); }
+.feature-list li, .bullet-list li { font-size: var(--body-size); line-height: 1.4; }
+
+img, .image-container {
+  max-width: 100%; max-height: min(50vh, 400px); object-fit: contain;
+}
+
+/* ===========================================
+   SPLIT PASTEL — PRESET STYLES
+   =========================================== */
+/* Split background: peach left, lavender right */
+.split-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(135deg, var(--bg-peach) 0%, var(--bg-peach) 50%, var(--bg-lavender) 50%, var(--bg-lavender) 100%);
+}
+
+/* Grid pattern on right half */
+.split-bg::before {
+  content: ''; position: absolute; top: 0; right: 0; width: 50%; height: 100%;
+  background-image:
+    linear-gradient(rgba(155,141,196,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155,141,196,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* Full background for content slides */
+.content-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--card-bg);
+}
+
+.content-bg::before {
+  content: ''; position: absolute; top: 0; right: 0; width: 40%; height: 100%;
+  background-image:
+    radial-gradient(circle, rgba(155,141,196,0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+/* Decorative floating circles */
+.float-circle {
+  position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+}
+.float-circle.c1 {
+  width: clamp(200px, 30vw, 400px); height: clamp(200px, 30vw, 400px);
+  background: radial-gradient(circle, rgba(240,180,212,0.15) 0%, transparent 70%);
+  top: -10%; right: -5%;
+}
+.float-circle.c2 {
+  width: clamp(120px, 15vw, 200px); height: clamp(120px, 15vw, 200px);
+  background: radial-gradient(circle, rgba(155,141,196,0.12) 0%, transparent 70%);
+  bottom: -5%; left: 10%;
+}
+
+.slide-inner {
+  position: relative; z-index: 2;
+  max-width: min(85vw, 800px); width: 100%;
+  margin: 0 auto;
+}
+
+/* === Title Card === */
+.title-card {
+  background: var(--card-bg);
+  border-radius: clamp(16px, 2.5vw, 32px);
+  padding: clamp(2rem, 4vw, 4rem) clamp(2rem, 5vw, 5rem);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.04);
+  text-align: center;
+  max-width: min(85vw, 650px);
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+.title-card::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(240,180,212,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* === Badge Pills === */
+.badge-row {
+  display: flex; gap: 0.4rem; justify-content: center;
+  flex-wrap: wrap; margin-bottom: clamp(0.8rem, 1.5vw, 1.5rem);
+}
+.badge {
+  font-family: var(--font-body);
+  font-size: clamp(0.55rem, 1vw, 0.8rem);
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  font-weight: 500;
+}
+.badge.mint { background: var(--badge-mint); color: #2d5a3a; }
+.badge.pink { background: var(--badge-pink); color: #7a3a4a; }
+.badge.lavender { background: var(--badge-lavender); color: #4a3a7a; }
+.badge.yellow { background: var(--badge-yellow); color: #5a5a2a; }
+.badge.sky { background: var(--badge-sky); color: #2a4a5a; }
+
+/* === Vertical Pills Navigation === */
+.pills-nav {
+  position: fixed; right: clamp(0.5rem, 1.5vw, 1.5rem);
+  top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(4px, 0.6vh, 8px); z-index: 100;
+}
+.pill-dot {
+  width: clamp(6px, 0.8vw, 10px);
+  height: clamp(6px, 0.8vw, 10px);
+  border-radius: 50%;
+  background: var(--pill-lavender);
+  opacity: 0.3; cursor: pointer; transition: all 0.4s var(--ease-out-expo);
+}
+.pill-dot.active { opacity: 1; background: var(--pill-violet); transform: scale(1.3); }
+.pill-dot:hover { opacity: 0.7; }
+
+/* === Typography === */
+h1, h2, h3 { font-family: var(--font-display); color: var(--text-dark); }
+h1 { font-size: var(--title-size); font-weight: 800; }
+h2 { font-size: var(--h2-size); font-weight: 700; }
+h3 { font-size: var(--h3-size); font-weight: 600; }
+p, li { font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6; color: var(--text-muted); }
+
+.gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === Cards === */
+.info-card {
+  background: var(--card-bg);
+  border-radius: clamp(12px, 1.5vw, 20px);
+  padding: clamp(1rem, 2vw, 1.8rem);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+/* === Grid === */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.5rem, 1.5vw, 1.2rem);
+  margin-top: var(--content-gap);
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: clamp(0.4rem, 1vw, 1rem);
+  margin-top: var(--content-gap);
+}
+
+/* === Animations === */
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity var(--duration-normal) var(--ease-out-expo),
+              transform var(--duration-normal) var(--ease-out-expo);
+}
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+.reveal:nth-child(1) { transition-delay: 0.05s; }
+.reveal:nth-child(2) { transition-delay: 0.15s; }
+.reveal:nth-child(3) { transition-delay: 0.25s; }
+.reveal:nth-child(4) { transition-delay: 0.35s; }
+.reveal:nth-child(5) { transition-delay: 0.45s; }
+.reveal:nth-child(6) { transition-delay: 0.55s; }
+
+/* === Progress Bar === */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--pill-pink), var(--pill-lavender));
+  z-index: 999; transition: width 0.4s var(--ease-out-expo);
+}
+
+/* ===========================================
+   SLIDE-SPECIFIC STYLES
+   =========================================== */
+
+/* Section divider */
+.section-number {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 800;
+  color: rgba(155,141,196,0.1);
+  line-height: 1;
+  position: absolute; top: 0; right: clamp(1rem, 3vw, 3rem);
+}
+
+/* Trait list */
+.trait-list { list-style: none; padding: 0; }
+.trait-list li {
+  display: flex; align-items: flex-start; gap: 0.6rem;
+  padding: clamp(0.4rem, 1vh, 0.8rem) 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  font-size: var(--body-size);
+  color: var(--text-dark);
+  font-weight: 500;
+}
+.trait-list li:last-child { border-bottom: none; }
+.trait-icon {
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  flex-shrink: 0;
+  width: clamp(1.5rem, 2.5vw, 2rem);
+  text-align: center;
+}
+.trait-desc {
+  font-weight: 400; color: var(--text-muted);
+  display: block; font-size: var(--small-size);
+  margin-top: 0.15rem;
+}
+
+/* Skill cards */
+.skill-card {
+  background: var(--card-bg);
+  border-radius: clamp(12px, 1.5vw, 20px);
+  padding: clamp(0.8rem, 1.5vw, 1.5rem);
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+.skill-icon {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: clamp(0.3rem, 0.5vw, 0.5rem);
+}
+.skill-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 1.3vw, 1rem);
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.skill-desc {
+  font-size: var(--small-size);
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Tip cards */
+.tip-card {
+  display: flex; align-items: flex-start; gap: clamp(0.5rem, 1.5vw, 1.2rem);
+  padding: clamp(0.6rem, 1.2vw, 1rem);
+  border-radius: clamp(8px, 1vw, 14px);
+  transition: background 0.3s ease;
+}
+.tip-card.tip-do { background: rgba(200,240,216,0.3); }
+.tip-card.tip-dont { background: rgba(240,180,212,0.2); }
+.tip-icon {
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  flex-shrink: 0;
+  width: clamp(1.2rem, 2vw, 1.8rem);
+  text-align: center;
+}
+.tip-text { font-size: var(--body-size); color: var(--text-dark); font-weight: 500; }
+.tip-desc { font-size: var(--small-size); color: var(--text-muted); font-weight: 400; display: block; margin-top: 0.1rem; }
+
+/* Contact icons */
+.contact-row {
+  display: flex; gap: clamp(0.5rem, 1.5vw, 1.5rem);
+  justify-content: center; margin-top: var(--content-gap);
+  flex-wrap: wrap;
+}
+.contact-chip {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: var(--card-bg);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: var(--small-size);
+  color: var(--text-dark);
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+/* ===========================================
+   RESPONSIVE BREAKPOINTS
+   =========================================== */
+@media (max-height: 700px) {
+  :root {
+    --slide-padding: clamp(0.75rem, 3vw, 2rem);
+    --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+    --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+    --h2-size: clamp(1rem, 3vw, 1.75rem);
+  }
+  .title-card { padding: 1.5rem 2rem; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-height: 600px) {
+  :root {
+    --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+    --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+    --title-size: clamp(1.1rem, 4vw, 2rem);
+    --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+  }
+  .nav-dots, .keyboard-hint, .decorative { display: none; }
+  .title-card { padding: 1rem 1.5rem; }
+}
+@media (max-height: 500px) {
+  :root {
+    --slide-padding: clamp(0.4rem, 2vw, 1rem);
+    --title-size: clamp(1rem, 3.5vw, 1.5rem);
+    --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+    --body-size: clamp(0.65rem, 1vw, 0.85rem);
+  }
+}
+@media (max-width: 600px) {
+  :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .split-bg { background: linear-gradient(180deg, var(--bg-peach) 0%, var(--bg-peach) 40%, var(--bg-lavender) 40%, var(--bg-lavender) 100%); }
+  .split-bg::before { width: 100%; height: 60%; top: 40%; right: 0; }
+  .pills-nav { display: none; }
+}
+
+/* ===========================================
+   REDUCED MOTION
+   =========================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.2s !important;
+  }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="pills-nav" id="pillsNav"></nav>
+
+<!-- =============================================
+     SLIDE 1: TITLE
+     ============================================= -->
+<section class="slide title-slide">
+  <div class="split-bg"></div>
+  <div class="float-circle c1"></div>
+  <div class="slide-content" style="align-items:center;">
+    <div class="slide-inner" style="display:flex;justify-content:center;">
+      <div class="title-card">
+        <div class="badge-row">
+          <span class="badge mint">✨ 产品经理</span>
+          <span class="badge pink">🎨 设计思维</span>
+          <span class="badge lavender">⚡ 电商实战</span>
+        </div>
+        <h1 class="reveal" style="font-size:clamp(2rem,5.5vw,4.5rem);font-weight:800;">
+          <span class="gradient-text">fight or flight</span>
+        </h1>
+        <p class="reveal" style="font-size:clamp(0.9rem,1.8vw,1.3rem);color:var(--text-muted);margin-top:0.3rem;">
+          个人使用说明书
+        </p>
+        <div style="width:40px;height:3px;background:var(--accent-gradient);border-radius:2px;margin:clamp(0.6rem,1.2vw,1rem) auto;"></div>
+        <p class="reveal" style="font-size:var(--small-size);color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;font-weight:500;">
+          怎样和我愉快合作
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SLIDE 2: ABOUT ME
+     ============================================= -->
+<section class="slide">
+  <div class="content-bg"></div>
+  <div class="slide-content">
+    <div class="slide-inner">
+      <div class="section-number">01</div>
+      <h2 class="reveal" style="margin-bottom:var(--content-gap);">
+        <span class="gradient-text">关于我</span>
+      </h2>
+      <div class="reveal info-card" style="display:flex;flex-direction:column;gap:clamp(0.5rem,1vw,1rem);">
+        <p style="font-size:var(--body-size);color:var(--text-dark);line-height:1.7;">
+          电商行业的产品经理，坐标福建。从需求分析到产品上线，从交互设计到数据分析，
+          喜欢把产品当作自己的作品来打磨。
+        </p>
+        <div class="grid-2" style="margin-top:0;">
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="font-size:1.2rem;">📍</span>
+            <span style="font-size:var(--small-size);color:var(--text-muted);">福建 · 泉州</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="font-size:1.2rem;">💼</span>
+            <span style="font-size:var(--small-size);color:var(--text-muted);">电商导购 / 返利产品</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="font-size:1.2rem;">🎯</span>
+            <span style="font-size:var(--small-size);color:var(--text-muted);">用户增长 & 体验设计</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="font-size:1.2rem;">🧩</span>
+            <span style="font-size:var(--small-size);color:var(--text-muted);">UI/UX × 产品 × 代码</span>
+          </div>
+        </div>
+      </div>
+      <div class="badge-row reveal" style="margin-top:var(--content-gap);justify-content:flex-start;">
+        <span class="badge mint"># 产品设计</span>
+        <span class="badge pink"># 用户体验</span>
+        <span class="badge lavender"># 电商</span>
+        <span class="badge yellow"># 数据分析</span>
+        <span class="badge sky"># 增长</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SLIDE 3: WORK STYLE
+     ============================================= -->
+<section class="slide">
+  <div class="content-bg"></div>
+  <div class="float-circle c2"></div>
+  <div class="slide-content">
+    <div class="slide-inner">
+      <div class="section-number">02</div>
+      <h2 class="reveal" style="margin-bottom:var(--content-gap);">
+        <span class="gradient-text">我的工作风格</span>
+      </h2>
+      <div class="reveal info-card">
+        <ul class="trait-list">
+          <li>
+            <span class="trait-icon">🎯</span>
+            <div>结果导向<span class="trait-desc">关注目标和产出，而不是过程的长短</span></div>
+          </li>
+          <li>
+            <span class="trait-icon">✏️</span>
+            <div>先画出来再说<span class="trait-desc">喜欢用原型和草图沟通想法，文字说不清的，一页线框图就懂了</span></div>
+          </li>
+          <li>
+            <span class="trait-icon">🔍</span>
+            <div>数据敏感<span class="trait-desc">做决策前习惯看数据，但也会结合用户定性反馈</span></div>
+          </li>
+          <li>
+            <span class="trait-icon">🔄</span>
+            <div>快速迭代<span class="trait-desc">小步快跑，先出 MVP 再逐步优化，不追求一次性完美</span></div>
+          </li>
+          <li>
+            <span class="trait-icon">💬</span>
+            <div>直接沟通<span class="trait-desc">有话直说，不兜圈子。对事不对人，建设性冲突是好事</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SLIDE 4: STRENGTHS
+     ============================================= -->
+<section class="slide">
+  <div class="content-bg"></div>
+  <div class="slide-content">
+    <div class="slide-inner">
+      <div class="section-number">03</div>
+      <h2 class="reveal" style="margin-bottom:var(--content-gap);">
+        <span class="gradient-text">我擅长什么</span>
+      </h2>
+      <div class="grid-3 reveal">
+        <div class="skill-card">
+          <div class="skill-icon">📱</div>
+          <div class="skill-name">产品设计</div>
+          <div class="skill-desc">从需求挖掘到原型输出<br/>Sketch / Axure RP / Figma</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🧠</div>
+          <div class="skill-name">电商增长</div>
+          <div class="skill-desc">导购 / 返利 / 红包活动<br/>用户增长 & 转化优化</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <div class="skill-name">UI/UX 设计</div>
+          <div class="skill-desc">视觉设计 / 交互规范<br/>设计系统搭建</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <div class="skill-name">数据分析</div>
+          <div class="skill-desc">数据驱动决策<br/>AB 测试 & 用户行为分析</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-name">Python</div>
+          <div class="skill-desc">自动化工具 / 数据处理<br/>投资监控小工具</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-name">AI 工具</div>
+          <div class="skill-desc">Claude Code / Cursor<br/>用 AI 加速研发流程</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SLIDE 5: PROJECT EXPERIENCE
+     ============================================= -->
+<section class="slide">
+  <div class="content-bg"></div>
+  <div class="slide-content">
+    <div class="slide-inner">
+      <div class="section-number">04</div>
+      <h2 class="reveal" style="margin-bottom:var(--content-gap);">
+        <span class="gradient-text">项目经验</span>
+      </h2>
+      <div class="grid-2 reveal">
+        <div class="info-card">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+            <span style="font-size:1.2rem;">🌿</span>
+            <span style="font-weight:700;font-size:var(--body-size);color:var(--text-dark);">春享项目</span>
+          </div>
+          <p style="font-size:var(--small-size);color:var(--text-muted);">
+            电商导购产品，含返利小程序、抽奖小程序、消息工具等多端产品线。
+            负责产品规划、交互设计、运营需求落地。
+          </p>
+        </div>
+        <div class="info-card">
+          <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+            <span style="font-size:1.2rem;">🦥</span>
+            <span style="font-weight:700;font-size:var(--body-size);color:var(--text-dark);">呆萌价</span>
+          </div>
+          <p style="font-size:var(--small-size);color:var(--text-muted);">
+            电商导购平台，涉及本地生活、返利、大促活动。
+            从原型设计到项目迭代全流程参与。
+          </p>
+        </div>
+      </div>
+      <div class="badge-row reveal" style="margin-top:var(--content-gap);justify-content:flex-start;">
+        <span class="badge mint">小程序</span>
+        <span class="badge pink">APP</span>
+        <span class="badge lavender">H5</span>
+        <span class="badge yellow">后台管理</span>
+        <span class="badge sky">运营活动</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SLIDE 6: COLLABORATION PREFERENCES
+     ============================================= -->
+<section class="slide">
+  <div class="content-bg"></div>
+  <div class="slide-content">
+    <div class="slide-inner">
+      <div class="section-number">05</div>
+      <h2 class="reveal" style="margin-bottom:var(--content-gap);">
+        <span class="gradient-text">协作偏好</span>
+      </h2>
+      <div class="reveal info-card" style="display:flex;flex-direction:column;gap:clamp(0.4rem,1vh,0.8rem);">
+        <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+          <span style="font-size:1.1rem;">📅</span>
+          <div>
+            <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">会议态度</span>
+            <span style="display:block;font-size:var(--small-size);color:var(--text-muted);">有明确议题的会欢迎，没 agenda 的会会走神。能异步沟通就异步。</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+          <span style="font-size:1.1rem;">📝</span>
+          <div>
+            <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">文档习惯</span>
+            <span style="display:block;font-size:var(--small-size);color:var(--text-muted);">PRD 必须写清楚，不做"口头需求"。需求文档含原型图、逻辑说明、边界情况。</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+          <span style="font-size:1.1rem;">💬</span>
+          <div>
+            <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">反馈偏好</span>
+            <span style="display:block;font-size:var(--small-size);color:var(--text-muted);">随时给反馈，越早越好。当面说也行，飞书上说也行。我不介意被 challenge。</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+          <span style="font-size:1.1rem;">🛠️</span>
+          <div>
+            <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">工具偏好</span>
+            <span style="display:block;font-size:var(--small-size);color:var(--text-muted);">飞书 / Sketch / Axure / Figma / 语雀 / 一切提效工具我都愿意试。</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+          <span style="font-size:1.1rem;">⏰</span>
+          <div>
+            <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">工作时间</span>
+            <span style="display:block;font-size:var(--small-size);color:var(--text-muted);">白天高效工作，晚上和周末除非紧急一般不打扰。也请同样对待我。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SLIDE 7: TIPS
+     ============================================= -->
+<section class="slide">
+  <div class="content-bg"></div>
+  <div class="float-circle c1"></div>
+  <div class="slide-content">
+    <div class="slide-inner">
+      <div class="section-number">06</div>
+      <h2 class="reveal" style="margin-bottom:var(--content-gap);">
+        <span class="gradient-text">合作 Tips</span>
+      </h2>
+      <div class="reveal" style="display:flex;flex-direction:column;gap:clamp(0.4rem,1vh,0.8rem);">
+        <div class="tip-card tip-do">
+          <span class="tip-icon">✅</span>
+          <div class="tip-text">
+            带方案来找我
+            <span class="tip-desc">哪怕是粗糙的方案，也比只带问题来好。我们可以一起打磨。</span>
+          </div>
+        </div>
+        <div class="tip-card tip-dont">
+          <span class="tip-icon">❌</span>
+          <div class="tip-text">
+            不要"我觉得"
+            <span class="tip-desc">尽量拿数据或用户反馈说话。"我觉得用户喜欢"不如"数据显示用户选了 B"。</span>
+          </div>
+        </div>
+        <div class="tip-card tip-do">
+          <span class="tip-icon">✅</span>
+          <div class="tip-text">
+            早点同步、高频同步
+            <span class="tip-desc">做了一半发现有偏差，比做完了才发现要好一百倍。</span>
+          </div>
+        </div>
+        <div class="tip-card tip-dont">
+          <span class="tip-icon">❌</span>
+          <div class="tip-text">
+            不要临时加需求
+            <span class="tip-desc">除非是线上故障。临时加需求打乱排期，对团队不负责。</span>
+          </div>
+        </div>
+        <div class="tip-card tip-do">
+          <span class="tip-icon">✅</span>
+          <div class="tip-text">
+            直接沟通
+            <span class="tip-desc">如果对我有意见或建议，请直接说。我消化得了，也改得了。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SLIDE 8: CURRENTLY EXPLORING
+     ============================================= -->
+<section class="slide">
+  <div class="content-bg"></div>
+  <div class="slide-content">
+    <div class="slide-inner">
+      <div class="section-number">07</div>
+      <h2 class="reveal" style="margin-bottom:var(--content-gap);">
+        <span class="gradient-text">最近在折腾</span>
+      </h2>
+      <div class="grid-2 reveal">
+        <div class="info-card" style="display:flex;flex-direction:column;gap:0.3rem;">
+          <span style="font-size:1.3rem;">🐍</span>
+          <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">AI 编程</span>
+          <p style="font-size:var(--small-size);color:var(--text-muted);">用 Claude Code 和 Cursor 写自动化工具，学了 iOS 开发和 Python。AI 时代的产品经理应该会写代码。</p>
+        </div>
+        <div class="info-card" style="display:flex;flex-direction:column;gap:0.3rem;">
+          <span style="font-size:1.3rem;">📈</span>
+          <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">投资研究</span>
+          <p style="font-size:var(--small-size);color:var(--text-muted);">写了一个投资组合监控小工具，接飞书告警。用技术手段辅助投资决策。</p>
+        </div>
+        <div class="info-card" style="display:flex;flex-direction:column;gap:0.3rem;">
+          <span style="font-size:1.3rem;">🎨</span>
+          <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">AI × 设计</span>
+          <p style="font-size:var(--small-size);color:var(--text-muted);">探索 AI 辅助 UI 设计工作流，让 AI 处理重复劳动，聚焦在创造性的设计决策上。</p>
+        </div>
+        <div class="info-card" style="display:flex;flex-direction:column;gap:0.3rem;">
+          <span style="font-size:1.3rem;">📚</span>
+          <span style="font-weight:600;font-size:var(--body-size);color:var(--text-dark);">持续学习</span>
+          <p style="font-size:var(--small-size);color:var(--text-muted);">保持对新技术和产品方法论的好奇心，相信学习能力是产品经理的核心竞争力。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SLIDE 9: CLOSING
+     ============================================= -->
+<section class="slide title-slide">
+  <div class="split-bg"></div>
+  <div class="float-circle c2"></div>
+  <div class="slide-content" style="align-items:center;">
+    <div class="slide-inner" style="display:flex;justify-content:center;text-align:center;">
+      <div class="title-card" style="max-width:min(85vw,500px);">
+        <div class="reveal" style="font-size:clamp(2rem,5vw,4rem);margin-bottom:clamp(0.5rem,1vw,1rem);">🤝</div>
+        <h2 class="reveal" style="font-size:clamp(1.2rem,3vw,2rem);font-weight:700;">
+          一起做出好产品
+        </h2>
+        <div style="width:40px;height:3px;background:var(--accent-gradient);border-radius:2px;margin:clamp(0.6rem,1vw,1rem) auto;"></div>
+        <p class="reveal" style="font-size:var(--body-size);color:var(--text-muted);">
+          随时找我聊产品、聊设计、聊技术<br/>
+          或者在茶水间偶遇时打个招呼
+        </p>
+        <div class="reveal contact-row" style="margin-top:clamp(0.8rem,1.5vw,1.5rem);">
+          <span class="contact-chip">💬 飞书：fight or flight</span>
+        </div>
+        <p class="reveal" style="font-size:var(--small-size);color:var(--text-muted);margin-top:clamp(1rem,2vw,1.5rem);">
+          ✦ 感谢你花时间了解我 ✦
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+  constructor() {
+    this.slides = document.querySelectorAll('.slide');
+    this.navDotsContainer = document.getElementById('pillsNav');
+    this.progressBar = document.getElementById('progressBar');
+    this.currentIndex = 0;
+
+    this.setupObserver();
+    this.setupKeyboardNav();
+    this.setupTouchNav();
+    this.setupWheelNav();
+    this.setupNavDots();
+    this.updateProgress();
+  }
+
+  setupObserver() {
+    const options = { threshold: 0.5, rootMargin: '0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          this.currentIndex = Array.from(this.slides).indexOf(entry.target);
+          this.updatePills();
+          this.updateProgress();
+        }
+      });
+    }, options);
+    this.slides.forEach(s => observer.observe(s));
+  }
+
+  setupKeyboardNav() {
+    document.addEventListener('keydown', (e) => {
+      const key = e.key;
+      if (key === 'ArrowDown' || key === 'ArrowRight' || key === ' ') {
+        e.preventDefault();
+        this.goTo(this.currentIndex + 1);
+      } else if (key === 'ArrowUp' || key === 'ArrowLeft') {
+        e.preventDefault();
+        this.goTo(this.currentIndex - 1);
+      } else if (key === 'Home') {
+        e.preventDefault();
+        this.goTo(0);
+      } else if (key === 'End') {
+        e.preventDefault();
+        this.goTo(this.slides.length - 1);
+      }
+    });
+  }
+
+  setupTouchNav() {
+    let touchStartY = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const diff = touchStartY - e.changedTouches[0].screenY;
+      if (Math.abs(diff) > 40) {
+        diff > 0 ? this.goTo(this.currentIndex + 1) : this.goTo(this.currentIndex - 1);
+      }
+    }, { passive: true });
+  }
+
+  setupWheelNav() {
+    let ticking = false;
+    document.addEventListener('wheel', (e) => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (e.deltaY > 0) this.goTo(this.currentIndex + 1);
+          else if (e.deltaY < 0) this.goTo(this.currentIndex - 1);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
+  setupNavDots() {
+    this.navDotsContainer.innerHTML = '';
+    this.slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'pill-dot';
+      dot.addEventListener('click', () => this.goTo(i));
+      this.navDotsContainer.appendChild(dot);
+    });
+  }
+
+  updatePills() {
+    const dots = this.navDotsContainer.querySelectorAll('.pill-dot');
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === this.currentIndex);
+    });
+  }
+
+  updateProgress() {
+    const pct = ((this.currentIndex + 1) / this.slides.length) * 100;
+    this.progressBar.style.width = pct + '%';
+  }
+
+  goTo(index) {
+    if (index < 0 || index >= this.slides.length) return;
+    this.slides[index].scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+new SlidePresentation();
+</script>
+</body>
+</html>
